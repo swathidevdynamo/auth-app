@@ -1,0 +1,36 @@
+version: '3.8'
+
+services: 
+  backend:
+    build: .
+    container_name: auth-backend
+    restart: unless-stopped
+    ports: 
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      - DB_HOST=postgres
+      - DB_USER=postgres
+      - DB_PASSWORD=yourpassword
+      - DB_NAME=authdb
+      - DB_PORT=5432
+      - JWT_SECRET=your_jwt_secret
+
+    depends_on: 
+      - postgres
+
+  postgres:
+    image: postgres:18
+    container_name: auth-db
+    restart: unless-stopped
+    environment:
+      - POSTGRES_DB=authdb
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=yourpassword
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+volumes:
+  postgres_data:
